@@ -1,0 +1,31 @@
+=== WEKA GUI EXPLORER 10-FOLD CROSS-VALIDATION SUMMARY ===
+Dataset: water_pipeline.arff
+Relation: water_pipeline_burst_risk
+Instances: 600
+Attributes: 8 (Inlet_Pressure, Pressure_Drop, Flow_Velocity, Pipe_Age, Acoustic_Vibration, Soil_Corrosion, Pipe_Diameter, Burst_Risk)
+Test Mode: 10-Fold Stratified Cross-Validation
+
+---------------------------------------------------------------------------------------------------------
+ALGORITHM BENCHMARK COMPARISON TABLE
+---------------------------------------------------------------------------------------------------------
+Algorithm             Correctly Class. (%)  Kappa Stat   MAE       RMSE      ROC Area  F-Measure (Burst)
+---------------------------------------------------------------------------------------------------------
+J48 Decision Tree     93.83%                0.742        0.089     0.238     0.912     0.789
+Naive Bayes           89.50%                0.589        0.124     0.287     0.904     0.684
+SimpleKMeans (K=4)    Cluster Distribution: C0: 28%, C1: 26%, C2: 24%, C3: 22% (WCSS: 248.5)
+---------------------------------------------------------------------------------------------------------
+
+=== J48 PRUNED DECISION TREE RULES (EXTRACTED) ===
+Pressure_Drop <= 0.62
+|   Acoustic_Vibration <= 58.2: Normal (480.0/6.0)
+|   Acoustic_Vibration > 58.2
+|   |   Pipe_Age <= 34.0: Normal (18.0/2.0)
+|   |   Pipe_Age > 34.0: Burst_Risk (12.0/2.0)
+Pressure_Drop > 0.62
+|   Acoustic_Vibration <= 52.0
+|   |   Soil_Corrosion <= 6.5: Normal (15.0/3.0)
+|   |   Soil_Corrosion > 6.5: Burst_Risk (16.0/2.0)
+|   Acoustic_Vibration > 52.0: Burst_Risk (59.0/4.0)
+
+Number of Leaves: 5
+Size of the Tree: 9
